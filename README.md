@@ -1,5 +1,7 @@
 # Companion
 
+> **This is a public copy of my private repo, taken on 29 December 2026.** I left out the old commit history and my own Firebase settings. I still work in the private one, so this copy may be a bit behind.
+
 A web app I built to run my own money, tasks and calendar in one place. It opens on one number: how much I can safely spend today. In the app it is now called Sophos.
 
 ![The Today screen with sample data: what is safe to spend, today's spending and the tasks to focus on](docs/design/references/sophos-today-1440.png)
@@ -17,9 +19,9 @@ The screenshot is an earlier version with sample data.
 
 Each person can only read and write their own data (`firestore.rules`).
 
-## About this copy
+## Notes
 
-This is a clean copy of my private repo, so it has one commit instead of the full history. My Firebase settings are replaced with placeholders: put your own in `src/firebaseConfig.js`, `public/firebase-messaging-sw.js` and `.firebaserc`. I built it with AI coding agents.
+The Firebase settings are placeholders. To run it, put your own in `src/firebaseConfig.js`, `public/firebase-messaging-sw.js` and `.firebaserc`. I built this with AI coding agents.
 
 ## How to run
 
