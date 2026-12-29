@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Sophos design tokens. Every colour in the app comes from this block;
+  components never use raw palette colours or hex values.
+  Values are HSL channels so Tailwind can apply alpha (`bg-primary/10`).
+*/
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --surface: 0 0% 100%;
+    --surface-2: 220 16% 94.5%;
+    --border: 220 13% 89%;
+    --input: 220 12% 82%;
+    --foreground: 222 28% 12%;
+    --muted-foreground: 220 10% 38%;
+    --subtle-foreground: 220 8% 54%;
+
+    --primary: 218 70% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 218 80% 95%;
+    --ring: 218 70% 42%;
+
+    --positive: 158 64% 29%;
+    --positive-soft: 152 50% 94%;
+    --caution: 32 90% 36%;
+    --caution-soft: 40 92% 92%;
+    --negative: 4 70% 46%;
+    --negative-soft: 4 80% 95.5%;
+
+    --cat-1: 12 72% 52%;
+    --cat-2: 205 72% 46%;
+    --cat-3: 265 50% 54%;
+    --cat-4: 38 88% 44%;
+    --cat-5: 168 62% 36%;
+    --cat-6: 330 58% 52%;
+    --cat-7: 95 45% 38%;
+    --cat-8: 225 18% 50%;
+
+    --shadow-elevated: 0 1px 2px hsl(222 30% 12% / 0.06), 0 12px 32px -12px hsl(222 30% 12% / 0.22);
+    --hero: 222 36% 14%;
+    --hero-line: 212 70% 72%;
+    --dock-height: 4rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 222 22% 7%;
+    --surface: 222 18% 10.5%;
+    --surface-2: 222 15% 14.5%;
+    --border: 222 13% 19%;
+    --input: 222 12% 27%;
+    --foreground: 220 20% 93%;
+    --muted-foreground: 220 10% 68%;
+    --subtle-foreground: 220 8% 52%;
+
+    --primary: 216 85% 66%;
+    --primary-foreground: 222 30% 8%;
+    --primary-soft: 218 45% 18%;
+    --ring: 216 85% 66%;
+
+    --positive: 156 52% 52%;
+    --positive-soft: 156 40% 13%;
+    --caution: 40 90% 60%;
+    --caution-soft: 38 50% 14%;
+    --negative: 4 80% 67%;
+    --negative-soft: 4 45% 16%;
+
+    --cat-1: 12 80% 66%;
+    --cat-2: 205 78% 64%;
+    --cat-3: 265 65% 72%;
+    --cat-4: 38 90% 60%;
+    --cat-5: 168 55% 52%;
+    --cat-6: 330 65% 70%;
+    --cat-7: 95 45% 56%;
+    --cat-8: 225 20% 66%;
+
+    --shadow-elevated: 0 1px 2px hsl(0 0% 0% / 0.4), 0 16px 40px -12px hsl(0 0% 0% / 0.6);
+    --hero: 222 26% 12.5%;
+    --hero-line: 212 60% 70%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    @apply bg-background;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+    min-height: 100dvh;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  [role="tab"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Native number spinners never appear; amounts use AmountInput. */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Amounts never jitter as digits change. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Deep ink panel for the Today hero and the sign-in band; pair with <ContourPattern>. */
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    background-color: hsl(var(--hero));
+    color: hsl(0 0% 100%);
+    box-shadow: inset 0 0 0 1px hsl(var(--hero-line) / 0.14);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

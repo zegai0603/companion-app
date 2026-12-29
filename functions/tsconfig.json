@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "module": "commonjs", // Must be commonjs for Node.js functions
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "outDir": "lib", // Output directory for compiled JS
+    "sourceMap": true,
+    "strict": true,
+    "target": "es2017" // Or a higher version like "es2020", compatible with Node.js 18 (v24.2.0 is new, so es2020/es2021/esnext is fine)
+  },
+  "compileOnSave": true,
+  "include": [
+    "src" // Only include your source TypeScript files
+  ],
+  "exclude": [
+    "node_modules" // Exclude node_modules from compilation
+  ]
+}
